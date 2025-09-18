@@ -1,0 +1,56 @@
+@use './zen';
+
+:root {
+	@extend %ui-root !optional;
+}
+html {
+	@extend %ui-html !optional;
+	& > body {
+		@extend %ui-body !optional;
+	}
+}
+
+%ui-body {
+	& > popupset#mainPopupSet {
+		@extend %popupset !optional;
+	}
+	& > hbox#zen-main-app-wrapper {
+		@extend %zen-wrapper !optional;
+	}
+}
+
+%zen-wrapper {
+	& > hbox#browser {
+		@extend %browser !optional;
+	}
+}
+
+%browser {
+	& > toolbox#navigator-toolbox {
+		@extend %navigator-toolbox !optional;
+	}
+}
+
+%navigator-toolbox {
+	& > toolbar#nav-bar {
+		@extend %nav-bar !optional;
+	}
+	& > toolbar#zen-sidebar-top-buttons {
+		@extend %top-buttons !optional;
+	}
+	& > hbox#titlebar {
+		@extend %titlebar !optional;
+		& > toolbar#TabsToolbar {
+			@extend %tabs-toolbar !optional;
+		}
+	}
+}
+
+%tabs-toolbar {
+	& > toolbar#zen-sidebar-foot-buttons {
+		@extend %tabs-foot-buttons !optional;
+	}
+	& > hbox.toolbar-items {
+		@extend %tabbox !optional;
+	}
+}
