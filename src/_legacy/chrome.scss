@@ -1,124 +1,120 @@
 @mixin zs-variables {
-  --zs-min-width: 200px;
-  --zs-max-width: 300px;
-  --zs-hidden-width: var(--zen-element-separation);
-  --zs-width: var(--zs-max-width);
+	--zs-min-width: 200px;
+	--zs-max-width: 300px;
+	--zs-hidden-width: var(--zen-element-separation);
+	--zs-width: var(--zs-max-width);
 }
 
 @-moz-document url-prefix("chrome:") {
-  html {
-    @include zs-variables;
-  }
+	html {
+		@include zs-variables;
+	}
 
-  #sidebar-box {
-    min-width: var(--zs-min-width) !important;
-    max-width: var(--zs-width) !important;
-    transition: max-width 150ms, opacity 150ms;
-  }
+	#sidebar-box {
+		min-width: var(--zs-min-width) !important;
+		max-width: var(--zs-width) !important;
+		transition: max-width 150ms, opacity 150ms;
+	}
 
-  @media (-moz-bool-pref: "'theme.zen-sidebery.hide_zen_tabbar'") {
-    // Hide Zen's native tabbar
-    #navigator-toolbox {
-      position: absolute !important;
-      left: -100% !important;
-    }
-    // Hide sidebar splitter to prevent resizing
-    #zen-sidebar-splitter {
-      display: none !important;
-    }
+	@media (-moz-bool-pref: "'theme.zen-sidebery.hide_zen_tabbar'") {
+		// Hide Zen's native tabbar
+		#navigator-toolbox {
+			position: absolute !important;
+			left: -100% !important;
+		}
+		// Hide sidebar splitter to prevent resizing
+		#zen-sidebar-splitter {
+			display: none !important;
+		}
 
-    // Left margin in browser when zen tabbar is hidden
-    #tabbrowser-tabbox,
-    #nav-bar {
-      padding-left: var(--zen-element-separation) !important;
-    }
+		// Left margin in browser when zen tabbar is hidden
+		#tabbrowser-tabbox,
+		#nav-bar {
+			padding-left: var(--zen-element-separation) !important;
+		}
 
-    body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide="always"]) {
-      #tabbrowser-tabbox {
-        padding-left: 0 !important;
-        gap: 0 !important;
-      }
-    }
+		body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide='always']) {
+			#tabbrowser-tabbox {
+				padding-left: 0 !important;
+				gap: 0 !important;
+			}
+		}
 
-    // Fix redundant margin in zen compact mode
-    :root[zen-compact-mode="true"]:not([customizing]):not(
-        [inDOMFullscreen="true"]
-      ) {
-      @media (-moz-bool-pref: "'zen.view.compact.hide-tabbar'") or (-moz-bool-pref: "'zen.view.use-single-toolbar'") {
-        #zen-appcontent-wrapper {
-          margin-left: 0 !important;
-        }
-        &:not([zen-single-toolbar="true"]) {
-          #sidebar-box {
-            margin-top: 0 !important;
-          }
-        }
-      }
-    }
-  }
+		// Fix redundant margin in zen compact mode
+		:root[zen-compact-mode='true']:not([customizing]):not([inDOMFullscreen='true']) {
+			@media (-moz-bool-pref: "'zen.view.compact.hide-tabbar'") or (-moz-bool-pref: "'zen.view.use-single-toolbar'") {
+				#zen-appcontent-wrapper {
+					margin-left: 0 !important;
+				}
+				&:not([zen-single-toolbar='true']) {
+					#sidebar-box {
+						margin-top: 0 !important;
+					}
+				}
+			}
+		}
+	}
 
-  @mixin zs-collapse {
-    #sidebar-box {
-      z-index: 2;
-      position: absolute;
-      left: var(--zen-element-separation);
-      top: 0;
-      bottom: 0;
-    }
-    #tabbrowser-tabbox {
-      padding-left: calc(var(--zs-width) + var(--zen-element-separation) * 2 ) !important;
-    } 
-    --zs-min-width: var(--theme-zen-sidebery-collapse-width);
-    --zs-width: var(--theme-zen-sidebery-collapse-width);
-    #sidebar-splitter {
-      display: none !important;
-    }
-  }
-  // Collapse Sidebery
-  body:has(#theme-Zen-Sidebery[theme-zen-sidebery-collapse="auto"]),
-  body:has(#theme-Zen-Sidebery[theme-zen-sidebery-collapse="always"]) {
-    @include zs-collapse;
-  }
-  body:has(#theme-Zen-Sidebery[theme-zen-sidebery-collapse="auto"]) {
-    #sidebar-box:hover {
-      --zs-width: var(--zs-max-width);
-    }
-  }
+	@mixin zs-collapse {
+		#sidebar-box {
+			z-index: 2;
+			position: absolute;
+			left: var(--zen-element-separation);
+			top: 0;
+			bottom: 0;
+		}
+		#tabbrowser-tabbox {
+			padding-left: calc(var(--zs-width) + var(--zen-element-separation) * 2) !important;
+		}
+		--zs-min-width: var(--theme-zen-sidebery-collapse-width);
+		--zs-width: var(--theme-zen-sidebery-collapse-width);
+		#sidebar-splitter {
+			display: none !important;
+		}
+	}
+	// Collapse Sidebery
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-collapse='auto']),
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-collapse='always']) {
+		@include zs-collapse;
+	}
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-collapse='auto']) {
+		#sidebar-box:hover {
+			--zs-width: var(--zs-max-width);
+		}
+	}
 
-  @mixin zs-auto-hide {
-    --zs-min-width: 0;
-    --zs-width: var(--zs-hidden-width);
-    #sidebar-splitter {
-      display: none !important;
-    }
-    #tabbrowser-tabbox {
-      padding-left: calc(var(--zen-element-separation)) !important;
-    } 
-    #sidebar-box {
-      z-index: 2;
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      opacity: 0;
-      &:hover {
-        --zs-width: var(--zs-max-width);
-        opacity: 1;
-      }
-    }
-  }
+	@mixin zs-auto-hide {
+		--zs-min-width: 0;
+		--zs-width: var(--zs-hidden-width);
+		#sidebar-splitter {
+			display: none !important;
+		}
+		#tabbrowser-tabbox {
+			padding-left: calc(var(--zen-element-separation)) !important;
+		}
+		#sidebar-box {
+			z-index: 2;
+			position: absolute;
+			left: 0;
+			top: 0;
+			bottom: 0;
+			opacity: 0;
+			&:hover {
+				--zs-width: var(--zs-max-width);
+				opacity: 1;
+			}
+		}
+	}
 
-  // Auto-hide Sidebery
-  body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide="always"]) {
-    @include zs-auto-hide;
-  }
-  body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide="compact"]),
-  body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide="fullscreen"]),
-  body:has(
-      #theme-Zen-Sidebery[theme-zen-sidebery-auto_hide="fullscreen-compact"]
-    ) {
-    //
-  }
+	// Auto-hide Sidebery
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide='always']) {
+		@include zs-auto-hide;
+	}
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide='compact']),
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide='fullscreen']),
+	body:has(#theme-Zen-Sidebery[theme-zen-sidebery-auto_hide='fullscreen-compact']) {
+		//
+	}
 }
 
 // @mixin magic-vars {
