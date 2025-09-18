@@ -1,6 +1,10 @@
+# Roadmap
+
+- [ ] allow for right-sided sidebar.
+
 ## Knowledge Base
 
-In this section, I will document some useful information about Sideberry, and the zen Sidebar (that Sidebery is rendered in).
+In this section, I will document some useful information about Sidebery, and the zen Sidebar (that Sidebery is rendered in).
 
 ### Useful IDs, attributes, and classes
 
@@ -10,7 +14,7 @@ In this section, I will document some useful information about Sideberry, and th
 
 - `#navigator-toolbox` - The `#navigator-toolbox` element is the element containing the native Zen tab toolbar.
 - `#tabbrowser-tabbox` - The `#tabbrowser-tabbox` element is the element containing the active tab.
-- `#navigator-toolbox[zen-user-show]` - `zen-user-show` is a boolean attribute on `#navigator-toolbox` that indicates whether the user has toggled the native Zen tab toolbar to be floating in compact mode. [See also](https://github.com/zen-browser/desktop/blob/32c001d06da833a12fab1054486977ed304c9ebb/src/browser/base/zen-components/ZenCompactMode.mjs#L267-L269)
+- `#navigator-toolbox[zen-user-show]` - `zen-user-show` is a boolean attribute on `#navigator-toolbox` that indicates whether the user has toggled the native Zen tab toolbar to be floating in compact mode. [See also](https://github.coFm/zen-browser/desktop/blob/32c001d06da833a12fab1054486977ed304c9ebb/src/browser/base/zen-components/ZenCompactMode.mjs#L267-L269)
 - `#zen-appcontent-navbar-container[zen-user-show]` - `zen-user-show` is a boolean attribute on `#zen-appcontent-navbar-container` that indicates whether the user has toggled the Zen navbar (also: urlbar) to be floating in compact mode. [See also](https://github.com/zen-browser/desktop/blob/32c001d06da833a12fab1054486977ed304c9ebb/src/browser/base/zen-components/ZenCompactMode.mjs#L395-L398)
 - `:root[inFullscreen=true]` - `inFullscreen` is an attribute on `:root` that indicates whether the browser is in full-screen mode.
 
