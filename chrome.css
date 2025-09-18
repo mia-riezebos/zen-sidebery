@@ -1,1 +1,5 @@
-
+@-moz-document url-prefix("chrome:") {
+  html > body > hbox#zen-main-app-wrapper > hbox#browser > toolbox#navigator-toolbox > hbox#titlebar > toolbar#TabsToolbar > hbox.toolbar-items {
+    visibility: hidden;
+  }
+}
