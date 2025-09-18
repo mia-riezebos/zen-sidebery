@@ -1,12 +1,37 @@
 # Roadmap
 
-- [ ] allow for right-sided sidebar.
+- [ ] refactor
+
+  - [ ] hide native zen tabbox
+
+- [ ] sidebar position follows tabbox position
+
+  - [x] detect when tabbox is on the right side - `:root[zen-right-side]`
+  - [ ] rule for sidebar on the right side - `-moz-bool-pref: "'sidebar.position_start'"` results in
+
+    ```css
+    #zen-tabbox-wrapper {
+      & #tabbrowser-tabbox[sidebar-positionend] {
+        & #sidebar-box {
+          order: 8 !important; /* order 8 is  */
+        }
+      }
+    }
+    ```
+
+  - [ ] right-sided sidebar setting? or auto-detect possible?
+
+- [ ] default styles to match zen defaults.
+
+---
 
 ## Knowledge Base
 
 In this section, I will document some useful information about Sidebery, and the zen Sidebar (that Sidebery is rendered in).
 
 ### Useful IDs, attributes, and classes
+
+- `:root[zen-right-side]` - `zen-right-side` is a boolean attribute on `:root` that indicates whether the sidebar is on the right side of the browser window.
 
 - `#sidebar-box` - The `#sidebar-box` element is the element containing the sidebar, in this case Sidebery.
 - `#sidebar-header` - The `#sidebar-header` element is the element containing the sidebar header, which displays the name of the active sidebar, and the sidebar switcher arrow.
